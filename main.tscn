@@ -1,3 +1,13 @@
 [gd_scene format=3 uid="uid://daqc5fk44hfkf"]
 
+[ext_resource type="Texture2D" uid="uid://duoc1l5h5o3hg" path="res://sprites/divider_dash.aseprite" id="1_ig7tw"]
+
 [node name="Node2D" type="Node2D" unique_id=1821913079]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1447217238]
+offset_left = 408.0
+offset_right = 1008.2121
+offset_bottom = 15.659119
+rotation = 1.5707964
+texture = ExtResource("1_ig7tw")
+stretch_mode = 1
