@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://duoc1l5h5o3hg" path="res://sprites/divider_dash.aseprite" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bemypmsdguev2" path="res://prefabs/paddle.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://cn62so5bvqifp" path="res://scripts/paddle.gd" id="3_h2yge"]
 
 [node name="Node2D" type="Node2D" unique_id=1821913079]
 
@@ -14,6 +15,9 @@ texture = ExtResource("1_ig7tw")
 stretch_mode = 1
 
 [node name="Paddle1" parent="." unique_id=555019149 instance=ExtResource("2_0xm2m")]
+script = ExtResource("3_h2yge")
 
 [node name="Paddle2" parent="." unique_id=1698488929 instance=ExtResource("2_0xm2m")]
 position = Vector2(780, 0)
+script = ExtResource("3_h2yge")
+player_id = 2
