@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://daqc5fk44hfkf"]
 
 [ext_resource type="Texture2D" uid="uid://duoc1l5h5o3hg" path="res://sprites/divider_dash.aseprite" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bemypmsdguev2" path="res://prefabs/paddle.tscn" id="2_0xm2m"]
 
 [node name="Node2D" type="Node2D" unique_id=1821913079]
 
@@ -11,3 +12,8 @@ offset_bottom = 15.659119
 rotation = 1.5707964
 texture = ExtResource("1_ig7tw")
 stretch_mode = 1
+
+[node name="Paddle1" parent="." unique_id=555019149 instance=ExtResource("2_0xm2m")]
+
+[node name="Paddle2" parent="." unique_id=1698488929 instance=ExtResource("2_0xm2m")]
+position = Vector2(780, 0)

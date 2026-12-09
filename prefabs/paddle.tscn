@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bemypmsdguev2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4oyk0"]
+size = Vector2(20, 120)
+
+[node name="Paddle" type="CharacterBody2D" unique_id=555019149]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1644416003]
+offset_right = 20.0
+offset_bottom = 120.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1632531703]
+position = Vector2(10, 60)
+shape = SubResource("RectangleShape2D_4oyk0")
