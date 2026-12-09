@@ -27,6 +27,6 @@ func _process(delta: float) -> void:
 	# Normalize velocity and multiply it by speed.
 	if velocity.length() > 0: velocity = velocity.normalized() * speed
 
-    # Update position accordingly.
+	# Update position accordingly.
 	position += velocity * delta
-	position = position.clamp(Vector2.ZERO, screen_size - paddle_size);
+	position = position.clamp(Vector2.ZERO, screen_size - paddle_size)
