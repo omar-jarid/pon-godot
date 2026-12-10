@@ -1,8 +1,8 @@
 extends Node2D # Our paddle is a Node, specifically a Node2D.
 
 # The @export annotation makes the variable editable in the Inspector.
-@export var player_id = 1 # Whether it's player 1 or 2.
-@export var speed = 400   # How fast the player will move (pixels/sec).
+@export var player_id = 1   # Whether it's player 1 or 2.
+@export var speed     = 400 # How fast the player will move (pixels/sec).
 
 var paddle_size
 var screen_size # Size of the game window.
@@ -14,6 +14,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	# TODO: SEPARATE DIRECTION AND VELOCITY, AS IN THE BALL.
 	var velocity = Vector2.ZERO # The player's movement vector.
 
 	# Vary the y component of velocity according to player.
