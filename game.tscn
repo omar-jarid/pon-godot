@@ -2,11 +2,22 @@
 
 [ext_resource type="Script" uid="uid://rra0hmpq1rbf" path="res://scripts/game.gd" id="1_fc0e3"]
 [ext_resource type="Texture2D" uid="uid://duoc1l5h5o3hg" path="res://sprites/divider_dash.aseprite" id="1_feb5d"]
+[ext_resource type="PhysicsMaterial" uid="uid://bn23e2hdxrxn6" path="res://materials/pong_bounce.tres" id="2_7jktm"]
 [ext_resource type="PackedScene" uid="uid://bemypmsdguev2" path="res://prefabs/paddle.tscn" id="2_fc0e3"]
 [ext_resource type="Script" uid="uid://cn62so5bvqifp" path="res://scripts/paddle.gd" id="3_7jktm"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4oyk0"]
+size = Vector2(800, 20)
+
 [node name="Game" type="Node2D" unique_id=1821913079]
 script = ExtResource("1_fc0e3")
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=530360914]
+physics_material_override = ExtResource("2_7jktm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=141202391]
+position = Vector2(400, -10)
+shape = SubResource("RectangleShape2D_4oyk0")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1447217238]
 offset_left = 408.0
@@ -15,6 +26,13 @@ offset_bottom = 16.0
 rotation = 1.5707964
 texture = ExtResource("1_feb5d")
 stretch_mode = 1
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=733384046]
+physics_material_override = ExtResource("2_7jktm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=879774861]
+position = Vector2(400, 610)
+shape = SubResource("RectangleShape2D_4oyk0")
 
 [node name="Paddle1" parent="." unique_id=555019149 instance=ExtResource("2_fc0e3")]
 script = ExtResource("3_7jktm")
