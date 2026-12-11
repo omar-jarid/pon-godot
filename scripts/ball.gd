@@ -57,6 +57,7 @@ func _process(delta: float) -> void:
 	else:
 		# Mirror bounce and avoids round-errors on direction's length.
 		direction = direction.bounce(normal).normalized() 
+		global_position += direction * BOUNCE_SEPARATION_PX
 	
 	var push = normal if normal != Vector2.ZERO else direction  # Calculate push from the surface.
 	
