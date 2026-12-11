@@ -1,18 +1,12 @@
 [gd_scene format=3 uid="uid://cx6wy4bupwy70"]
 
 [ext_resource type="Script" uid="uid://cs2al8wjsbmby" path="res://scripts/ball.gd" id="1_f6quk"]
-[ext_resource type="PhysicsMaterial" uid="uid://bn23e2hdxrxn6" path="res://materials/pong_bounce.tres" id="1_pfhbp"]
 [ext_resource type="Texture2D" uid="uid://fh7e548rb6fr" path="res://icon.svg" id="1_x8fbi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
 size = Vector2(38, 38)
 
-[node name="Ball" type="RigidBody2D" unique_id=1215483176]
-physics_material_override = ExtResource("1_pfhbp")
-gravity_scale = 0.0
-lock_rotation = true
-continuous_cd = 1
-linear_damp_mode = 1
+[node name="Ball" type="CharacterBody2D" unique_id=976786650]
 script = ExtResource("1_f6quk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1964875661]

@@ -1,9 +1,10 @@
-extends Node2D # Our paddle is a Node, specifically a Node2D.
+extends CharacterBody2D # Our paddle is a Node2D, specifically a CharacterBody2D.
 
 # The @export annotation makes the variable editable in the Inspector.
 @export var player_id = 1   # Whether it's player 1 or 2.
 @export var speed     = 400 # How fast the player will move (pixels/sec).
 
+var locked_x    # Lock the position on the X-axis when the ball bounces.
 var paddle_size
 var screen_size # Size of the game window.
 
@@ -11,6 +12,9 @@ var screen_size # Size of the game window.
 func _ready() -> void:
 	paddle_size = $ColorRect.size
 	screen_size = get_viewport_rect().size # Vector2.
+	
+	add_to_group("paddles")
+	locked_x = position.x
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -28,6 +32,6 @@ func _process(delta: float) -> void:
 	# Normalize velocity and multiply it by speed.
 	if velocity.length() > 0: velocity = velocity.normalized() * speed
 
-	# Update position accordingly.
-	position += velocity * delta
-	position = position.clamp(Vector2.ZERO, screen_size - paddle_size)
+	position += velocity * delta # Update position accordingly.
+	move_and_slide()             # Constrain position on the Y-axis within top and bottom walls.
+	position.x = locked_x
