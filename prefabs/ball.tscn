@@ -7,6 +7,8 @@
 size = Vector2(38, 38)
 
 [node name="Ball" type="CharacterBody2D" unique_id=976786650]
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_f6quk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1964875661]
@@ -17,3 +19,5 @@ texture = ExtResource("1_x8fbi")
 shape = SubResource("RectangleShape2D_lquwl")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1189993842]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

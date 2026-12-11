@@ -5,6 +5,7 @@
 [ext_resource type="PhysicsMaterial" uid="uid://bn23e2hdxrxn6" path="res://materials/pong_bounce.tres" id="2_7jktm"]
 [ext_resource type="PackedScene" uid="uid://bemypmsdguev2" path="res://prefabs/paddle.tscn" id="2_fc0e3"]
 [ext_resource type="Script" uid="uid://cn62so5bvqifp" path="res://scripts/paddle.gd" id="3_7jktm"]
+[ext_resource type="Script" uid="uid://44wyvwkv3526" path="res://scripts/hud.gd" id="6_ryrav"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4oyk0"]
 size = Vector2(800, 20)
@@ -13,6 +14,7 @@ size = Vector2(800, 20)
 script = ExtResource("1_fc0e3")
 
 [node name="TopWall" type="StaticBody2D" parent="." unique_id=530360914]
+collision_mask = 0
 physics_material_override = ExtResource("2_7jktm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=141202391]
@@ -28,6 +30,7 @@ texture = ExtResource("1_feb5d")
 stretch_mode = 1
 
 [node name="BottomWall" type="StaticBody2D" parent="." unique_id=733384046]
+collision_mask = 0
 physics_material_override = ExtResource("2_7jktm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=879774861]
@@ -44,3 +47,25 @@ player_id = 2
 
 [node name="StartPosition" type="Marker2D" parent="." unique_id=1922346833]
 position = Vector2(400, 300)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1953690787]
+script = ExtResource("6_ryrav")
+
+[node name="Score1" type="Label" parent="HUD" unique_id=1978138418]
+offset_left = 336.0
+offset_right = 376.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 2
+
+[node name="Score2" type="Label" parent="HUD" unique_id=1120526528]
+offset_left = 424.0
+offset_right = 464.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Message" type="Label" parent="HUD" unique_id=1035360937]
+offset_right = 40.0
+offset_bottom = 23.0

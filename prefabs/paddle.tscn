@@ -4,6 +4,7 @@
 size = Vector2(20, 120)
 
 [node name="Paddle" type="CharacterBody2D" unique_id=555019149]
+collision_layer = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1644416003]
 offset_right = 20.0
