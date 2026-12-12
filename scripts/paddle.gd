@@ -1,8 +1,13 @@
+class_name Paddle
+
 extends CharacterBody2D # Our paddle is a Node2D, specifically a CharacterBody2D.
 
 # The @export annotation makes the variable editable in the Inspector.
 @export var player_id := Player.Id.PLAYER_1
 @export var speed     := 400 # How fast the player will move (pixels/sec).
+
+@onready var collision_shape := $CollisionShape2D
+@onready var half_height: float = collision_shape.shape.size.y / 2.0
 
 var down_action: StringName
 var up_action:   StringName
