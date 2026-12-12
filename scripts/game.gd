@@ -37,3 +37,13 @@ func _on_ball_scored(player_id: Player.Id) -> void:
 	
 	hud.update_score(score1, score2) 
 	reset_ball()
+
+# Draws the net.
+func _draw() -> void:
+	var net_width := 8.0
+	var net_dash  := 12.0
+	var screen_size := get_viewport_rect().size
+	
+	var line_start := Vector2(screen_size.x / 2.0, 0)
+	var line_end   := Vector2(screen_size.x / 2.0, screen_size.y)
+	draw_dashed_line(line_start, line_end, Color.WHITE, net_width, net_dash)
