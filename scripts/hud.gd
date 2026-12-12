@@ -1,13 +1,8 @@
 extends CanvasLayer
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
+@onready var score_label_1 = $Score1
+@onready var score_label_2 = $Score2
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-func update_score(score1, score2):
-	$Score1.text = str(score1)
-	$Score2.text = str(score2)
+func update_score(score1, score2) -> void:
+	score_label_1.text = str(score1)
+	score_label_2.text = str(score2)

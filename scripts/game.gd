@@ -1,43 +1,39 @@
 extends Node2D
 
-var ball = preload("res://prefabs/ball.tscn") # Preload the ball.
+# REMINDER: parent can access children's members.
+# @onready marks the property as assigned when the node is ready. Useful to avoid magic paths.
+@onready var hud            := $HUD
+@onready var start_position := $StartPosition
 
-var ball_instance
-var score1
-var score2
-var screen_size
+var ball := preload("res://prefabs/ball.tscn")
 
-func initialize_scores():
+var ball_instance: Ball
+var score1:        int
+var score2:        int
+
+func initialize_scores() -> void:
 	score1 = 0
 	score2 = 0
 
-func reset_ball():
+func reset_ball() -> void:
 	# Set the ball at the center.
-	ball_instance.global_position = $StartPosition.global_position 	
-
-	# Calculate the start direction.
+	ball_instance.global_position = start_position.global_position
 	ball_instance.calculate_start_direction()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	initialize_scores()
-	screen_size = get_viewport_rect().size # Vector2.
-
-	ball_instance = ball.instantiate()            # Instantiate the ball.
-	ball_instance.scored.connect(_on_ball_scored) # Observe the signal scored of the ball and act accordingly.
-	add_child(ball_instance)                      # Add it as a child of this node.
-
+	ball_instance = ball.instantiate()
+	
+	# Observe the signal scored of the ball and act accordingly.
+	ball_instance.scored.connect(_on_ball_scored) 
+	add_child(ball_instance)
 	reset_ball()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-func _on_ball_scored(player_id):
-	# Assign a score to the player according to which side the ball exits (left or right).
-	if player_id == 1: score1 += 1
-	if player_id == 2: score2 += 1
-
-	$HUD.update_score(score1, score2) # REMINDER: parent can access children's members.
-
+func _on_ball_scored(player_id: Player.Id) -> void:
+	match player_id:
+		Player.Id.PLAYER_1: score1 += 1
+		Player.Id.PLAYER_2: score2 += 1
+	
+	hud.update_score(score1, score2) 
 	reset_ball()
