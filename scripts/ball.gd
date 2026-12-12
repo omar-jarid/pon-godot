@@ -4,7 +4,7 @@ extends CharacterBody2D
 
 signal scored(player_id) # REMINDER: child emits signal to parent, parent listens to signal.
 
-const MAX_BOUNCE_ANGLE := deg_to_rad(60)
+const MAX_BOUNCE_ANGLE := deg_to_rad(60) # 60° is the classic Pong bounce angle.
 
 const BOTTOM_EDGE := 1
 const TOP_EDGE    := -1
@@ -45,13 +45,10 @@ func _physics_process(delta: float) -> void:
 		# HITTING THE PADDLE
 		# Which side is the paddle on? normal.x points away from the paddle surface.
 		var side := 1 if normal.x >= 0 else -1
-		
+
 		# Where on the paddle did we hit?
-		var offset: float = clamp(
-			(global_position.y - collider.collision_shape.global_position.y) / collider.half_height,
-			TOP_EDGE,
-			BOTTOM_EDGE
-		)
+		var offset: float = global_position.y - collider.collision_shape.global_position.y
+		offset = clamp(offset / collider.half_height, TOP_EDGE, BOTTOM_EDGE)
 		
 		# Bounce angle: center hit -> shallow, edge hit -> steep.
 		direction = Vector2(side, tan(offset * MAX_BOUNCE_ANGLE)).normalized()
