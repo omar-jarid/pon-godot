@@ -24,7 +24,9 @@ func calculate_start_direction() -> void:
 	direction = Vector2(direction_x, direction_y).normalized()
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void: calculate_start_direction()
+func _ready() -> void:
+	add_to_group(Consts.GROUP_BALL)
+	calculate_start_direction()
 
 # Push the ball so that at the following frame it doesn't touch the same collider again.
 func push_ball(dir: Vector2, separation_px: float = 2.0) -> void: 

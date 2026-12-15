@@ -1,11 +1,16 @@
 extends Node2D
 
+const CPU_SCRIPT    := preload("res://scripts/cpu.gd")
+const PADDLE_SCRIPT := preload("res://scripts/paddle.gd")
+
 # REMINDER: parent can access children's members.
 # @onready marks the property as assigned when the node is ready. Useful to avoid magic paths.
 @onready var hud            := $HUD
+@onready var paddle2        := $Paddle2
 @onready var start_position := $StartPosition
 
-var ball := preload("res://prefabs/ball.tscn")
+var ball   := preload("res://prefabs/ball.tscn")
+var vs_cpu := true
 
 var ball_instance: Ball
 var score1:        int
@@ -20,9 +25,14 @@ func reset_ball() -> void:
 	ball_instance.global_position = start_position.global_position
 	ball_instance.calculate_start_direction()
 
+func apply_mode() -> void:
+	paddle2.set_script(CPU_SCRIPT if vs_cpu else PADDLE_SCRIPT)
+	paddle2.setup()
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	initialize_scores()
+	apply_mode()
 	ball_instance = ball.instantiate()
 	
 	# Observe the signal scored of the ball and act accordingly.
@@ -43,7 +53,6 @@ func _draw() -> void:
 	var net_width := 8.0
 	var net_dash  := 12.0
 	var screen_size := get_viewport_rect().size
-	
 	var line_start := Vector2(screen_size.x / 2.0, 0)
 	var line_end   := Vector2(screen_size.x / 2.0, screen_size.y)
 	draw_dashed_line(line_start, line_end, Color.WHITE, net_width, net_dash)
