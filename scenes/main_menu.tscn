@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b1ao5heam241s"]
+
+[ext_resource type="Script" uid="uid://d1rv3035fcnph" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+
+[node name="MainMenu" type="Control" unique_id=610207018]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_l6cm7")
+
+[node name="Title" type="Label" parent="." unique_id=1396586888]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 40.0
+offset_right = 576.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 64
+text = "PonGodot"
+horizontal_alignment = 1
+
+[node name="Buttons" type="CanvasLayer" parent="." unique_id=553033998]
+
+[node name="OnePlayer" type="Button" parent="Buttons" unique_id=1554212950]
+offset_left = 64.0
+offset_top = 320.0
+offset_right = 192.0
+offset_bottom = 383.0
+text = "1 Player"
+
+[node name="TwoPlayers" type="Button" parent="Buttons" unique_id=681175835]
+offset_left = 336.0
+offset_top = 320.0
+offset_right = 464.0
+offset_bottom = 383.0
+text = "2 Players"
+
+[node name="Quit" type="Button" parent="Buttons" unique_id=74657344]
+offset_left = 608.0
+offset_top = 320.0
+offset_right = 736.0
+offset_bottom = 383.0
+text = "Quit
+"
+
+[node name="Credits" type="Label" parent="." unique_id=159680990]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 536.0
+offset_right = 576.0
+offset_bottom = 560.0
+theme_override_font_sizes/font_size = 16
+text = "2026 - Omar Jarid"
+horizontal_alignment = 1
