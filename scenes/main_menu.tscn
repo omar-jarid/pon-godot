@@ -6,6 +6,7 @@
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_l6cm7")
+game_scene = "uid://daqc5fk44hfkf"
 
 [node name="Title" type="Label" parent="." unique_id=1396586888]
 layout_mode = 0

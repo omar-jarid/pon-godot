@@ -10,7 +10,6 @@ const PADDLE_SCRIPT := preload("res://scripts/paddle.gd")
 @onready var start_position := $StartPosition
 
 var ball   := preload("res://prefabs/ball.tscn")
-var vs_cpu := true
 
 var ball_instance: Ball
 var score1:        int
@@ -26,6 +25,9 @@ func reset_ball() -> void:
 	ball_instance.calculate_start_direction()
 
 func apply_mode() -> void:
+	var vs_cpu: bool = get_tree().get_meta(Consts.META_VS_CPU, false) # false is a fallback value.
+	if get_tree().has_meta(Consts.META_VS_CPU): get_tree().remove_meta(Consts.META_VS_CPU)
+	
 	paddle2.set_script(CPU_SCRIPT if vs_cpu else PADDLE_SCRIPT)
 	paddle2.setup()
 
