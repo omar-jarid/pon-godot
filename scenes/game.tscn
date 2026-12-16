@@ -41,6 +41,7 @@ position = Vector2(400, 300)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1953690787]
 script = ExtResource("6_ryrav")
+main_menu_scene = "uid://b1ao5heam241s"
 
 [node name="Score1" type="Label" parent="HUD" unique_id=1978138418]
 offset_left = 336.0
