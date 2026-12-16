@@ -62,11 +62,18 @@ text = "0"
 process_mode = 2
 visible = false
 
+[node name="ColorRect" type="ColorRect" parent="HUD/GameEndLayer" unique_id=1554903574]
+offset_left = 256.0
+offset_top = 272.0
+offset_right = 544.0
+offset_bottom = 320.0
+color = Color(0.22382358, 0.22382358, 0.22382355, 1)
+
 [node name="Message" type="Label" parent="HUD/GameEndLayer" unique_id=1035360937]
 offset_left = 296.0
 offset_top = 272.0
 offset_right = 504.0
-offset_bottom = 328.0
+offset_bottom = 320.0
 theme_override_font_sizes/font_size = 32
 text = "PLAYER WINS"
 horizontal_alignment = 1
