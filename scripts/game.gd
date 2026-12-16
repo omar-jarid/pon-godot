@@ -6,6 +6,7 @@ const PADDLE_SCRIPT := preload("res://scripts/paddle.gd")
 # REMINDER: parent can access children's members.
 # @onready marks the property as assigned when the node is ready. Useful to avoid magic paths.
 @onready var hud            := $HUD
+@onready var paddle1        := $Paddle1
 @onready var paddle2        := $Paddle2
 @onready var start_position := $StartPosition
 
@@ -18,6 +19,7 @@ var score2:        int
 func initialize_scores() -> void:
 	score1 = 0
 	score2 = 0
+	hud.update_score(score1, score2)
 
 func reset_ball() -> void:
 	# Set the ball at the center.
@@ -31,16 +33,25 @@ func apply_mode() -> void:
 	paddle2.set_script(CPU_SCRIPT if vs_cpu else PADDLE_SCRIPT)
 	paddle2.setup()
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func reset_game() -> void:
 	initialize_scores()
-	apply_mode()
+	get_tree().paused = false
 	ball_instance = ball.instantiate()
 	
 	# Observe the signal scored of the ball and act accordingly.
 	ball_instance.scored.connect(_on_ball_scored) 
 	add_child(ball_instance)
 	reset_ball()
+	
+	hud.game_end_layer.hide()
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	apply_mode()
+	reset_game()
+	
+	hud.game_restarted.connect(_on_game_restarted)
+	hud.game_won.connect(_on_game_won)
 
 func _on_ball_scored(player_id: Player.Id) -> void:
 	match player_id:
@@ -49,6 +60,12 @@ func _on_ball_scored(player_id: Player.Id) -> void:
 	
 	hud.update_score(score1, score2) 
 	reset_ball()
+
+func _on_game_restarted() -> void: reset_game()
+
+func _on_game_won() -> void: 
+	get_tree().paused = true
+	remove_child(ball_instance)
 
 # Draws the net.
 func _draw() -> void:

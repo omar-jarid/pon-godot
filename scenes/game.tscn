@@ -57,6 +57,29 @@ offset_bottom = 45.0
 theme_override_font_sizes/font_size = 32
 text = "0"
 
-[node name="Message" type="Label" parent="HUD" unique_id=1035360937]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="GameEndLayer" type="CanvasLayer" parent="HUD" unique_id=386844062]
+process_mode = 2
+visible = false
+
+[node name="Message" type="Label" parent="HUD/GameEndLayer" unique_id=1035360937]
+offset_left = 296.0
+offset_top = 272.0
+offset_right = 504.0
+offset_bottom = 328.0
+theme_override_font_sizes/font_size = 32
+text = "PLAYER WINS"
+horizontal_alignment = 1
+
+[node name="RestartGame" type="Button" parent="HUD/GameEndLayer" unique_id=1747897991]
+offset_left = 192.0
+offset_top = 384.0
+offset_right = 384.0
+offset_bottom = 447.0
+text = "Restart game"
+
+[node name="BackToMainMenu" type="Button" parent="HUD/GameEndLayer" unique_id=1069880209]
+offset_left = 416.0
+offset_top = 384.0
+offset_right = 608.0
+offset_bottom = 447.0
+text = "Back to main menu"
