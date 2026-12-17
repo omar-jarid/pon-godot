@@ -5,10 +5,14 @@ const PADDLE_SCRIPT := preload("res://scripts/paddle.gd")
 
 # REMINDER: parent can access children's members.
 # @onready marks the property as assigned when the node is ready. Useful to avoid magic paths.
-@onready var hud            := $HUD
-@onready var paddle1        := $Paddle1
-@onready var paddle2        := $Paddle2
-@onready var start_position := $StartPosition
+@onready var bounce_paddle_audio := $BouncePaddle
+@onready var bounce_wall_audio   := $BounceWall
+@onready var game_end_audio      := $GameEnd
+@onready var hud                 := $HUD
+@onready var paddle1             := $Paddle1
+@onready var paddle2             := $Paddle2
+@onready var score_audio         := $Score
+@onready var start_position      := $StartPosition
 
 var ball   := preload("res://prefabs/ball.tscn")
 
@@ -56,12 +60,12 @@ func _ready() -> void:
 	hud.game_restarted.connect(_on_game_restarted)
 	hud.game_won.connect(_on_game_won)
 
-func _on_bounce_paddle() -> void: $BouncePaddle.play()
+func _on_bounce_paddle() -> void: bounce_paddle_audio.play()
 
-func _on_bounce_wall() -> void: $BounceWall.play()
+func _on_bounce_wall() -> void: bounce_wall_audio.play()
 
 func _on_ball_scored(player_id: Player.Id) -> void:
-	$Score.play()
+	score_audio.play()
 	
 	match player_id:
 		Player.Id.PLAYER_1: score1 += 1
@@ -73,7 +77,7 @@ func _on_ball_scored(player_id: Player.Id) -> void:
 func _on_game_restarted() -> void: reset_game()
 
 func _on_game_won() -> void: 
-	$GameEnd.play()
+	game_end_audio.play()
 	
 	get_tree().paused = true
 	remove_child(ball_instance)
