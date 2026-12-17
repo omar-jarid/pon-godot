@@ -9,7 +9,7 @@ signal game_won
 @onready var score_label_2 := $Score2
 
 @onready var game_end_layer           := $GameEndLayer
-@onready var message_label            := $GameEndLayer/Message
+@onready var message_label            := $GameEndLayer/CenterContainer/MarginContainer/Message
 @onready var restart_game_button      := $GameEndLayer/RestartGame
 @onready var back_to_main_menu_button := $GameEndLayer/BackToMainMenu
 
@@ -32,9 +32,9 @@ func check_winner(score1: int, score2: int) -> void:
 	var max_score := 11
 
 	if score1 == max_score:
-		declare_winner("Player 1 wins!")
+		declare_winner(tr("PLAYER_1_WINS"))
 	elif score2 == max_score:
-		declare_winner("Player 2 wins!")
+		declare_winner(tr("PLAYER_2_WINS"))
 
 func update_score(score1: int, score2: int) -> void:
 	score_label_1.text = str(score1)

@@ -33,7 +33,7 @@ func _ready() -> void:
 # Push the ball so that at the following frame it doesn't touch the same collider again.
 func push_ball(dir: Vector2, separation_px: float = 2.0) -> void: 
 	global_position += dir * separation_px
-	
+
 # Called 60 times per second. delta is about 0.0167 seconds.
 func _physics_process(delta: float) -> void:
 	var collision := move_and_collide(direction * speed * delta)
@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 		
 		# Which side is the paddle on? normal.x points away from the paddle surface.
 		var side := 1 if normal.x >= 0 else -1
-
+		
 		# Where on the paddle did we hit?
 		var offset: float = global_position.y - collider.collision_shape.global_position.y
 		offset = clamp(offset / collider.half_height, TOP_EDGE, BOTTOM_EDGE)

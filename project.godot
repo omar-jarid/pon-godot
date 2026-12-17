@@ -108,6 +108,11 @@ move_down_p2={
 )]
 }
 
+[internationalization]
+
+locale/translation_remaps={}
+locale/translations=PackedStringArray("res://localization/translations.en.translation", "res://localization/translations.it.translation")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
