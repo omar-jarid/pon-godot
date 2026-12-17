@@ -16,6 +16,7 @@ signal game_won
 func _on_restart_game_button_pressed() -> void: game_restarted.emit()
 
 func _on_back_to_main_menu_button_pressed() -> void: 
+	get_tree().paused = false
 	get_tree().change_scene_to_file(main_menu_scene)
 
 func _ready() -> void:
