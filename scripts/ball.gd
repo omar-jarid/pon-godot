@@ -2,6 +2,8 @@ class_name Ball
 
 extends CharacterBody2D
 
+signal bounce_paddle
+signal bounce_wall
 signal scored(player_id) # REMINDER: child emits signal to parent, parent listens to signal.
 
 const MAX_BOUNCE_ANGLE := deg_to_rad(60) # 60° is the classic Pong bounce angle.
@@ -45,6 +47,8 @@ func _physics_process(delta: float) -> void:
 	
 	if collider.is_in_group(Consts.GROUP_PADDLES) and abs(normal.x) > abs(normal.y):
 		# HITTING THE PADDLE
+		bounce_paddle.emit()
+		
 		# Which side is the paddle on? normal.x points away from the paddle surface.
 		var side := 1 if normal.x >= 0 else -1
 
@@ -54,11 +58,13 @@ func _physics_process(delta: float) -> void:
 		
 		# Bounce angle: center hit -> shallow, edge hit -> steep.
 		direction = Vector2(side, tan(offset * MAX_BOUNCE_ANGLE)).normalized()
-	elif normal == Vector2.ZERO:
-		# HITTING A WALL
+	elif normal == Vector2.ZERO:		
 		# Invert direction on the Y-axis.
 		direction.y = -direction.y 
 	else:
+		# HITTING A WALL
+		bounce_wall.emit()
+		
 		# Mirror bounce and avoids round-errors on direction's length.
 		direction = direction.bounce(normal).normalized()
 		

@@ -40,6 +40,9 @@ func reset_game() -> void:
 	
 	# Observe the signal scored of the ball and act accordingly.
 	ball_instance.scored.connect(_on_ball_scored) 
+	ball_instance.bounce_paddle.connect(_on_bounce_paddle)
+	ball_instance.bounce_wall.connect(_on_bounce_wall)
+	
 	add_child(ball_instance)
 	reset_ball()
 	
@@ -53,7 +56,13 @@ func _ready() -> void:
 	hud.game_restarted.connect(_on_game_restarted)
 	hud.game_won.connect(_on_game_won)
 
+func _on_bounce_paddle() -> void: $BouncePaddle.play()
+
+func _on_bounce_wall() -> void: $BounceWall.play()
+
 func _on_ball_scored(player_id: Player.Id) -> void:
+	$Score.play()
+	
 	match player_id:
 		Player.Id.PLAYER_1: score1 += 1
 		Player.Id.PLAYER_2: score2 += 1
@@ -64,6 +73,8 @@ func _on_ball_scored(player_id: Player.Id) -> void:
 func _on_game_restarted() -> void: reset_game()
 
 func _on_game_won() -> void: 
+	$GameEnd.play()
+	
 	get_tree().paused = true
 	remove_child(ball_instance)
 

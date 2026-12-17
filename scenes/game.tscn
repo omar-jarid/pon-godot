@@ -4,7 +4,10 @@
 [ext_resource type="PhysicsMaterial" uid="uid://bn23e2hdxrxn6" path="res://materials/pong_bounce.tres" id="2_7jktm"]
 [ext_resource type="PackedScene" uid="uid://bemypmsdguev2" path="res://prefabs/paddle.tscn" id="2_fc0e3"]
 [ext_resource type="Script" uid="uid://cn62so5bvqifp" path="res://scripts/paddle.gd" id="3_7jktm"]
+[ext_resource type="AudioStream" uid="uid://coj5pkewihtim" path="res://assets/audio/game_end.mp3" id="6_0tnpc"]
 [ext_resource type="Script" uid="uid://44wyvwkv3526" path="res://scripts/hud.gd" id="6_ryrav"]
+[ext_resource type="AudioStream" uid="uid://buippoibihm4p" path="res://assets/audio/bounce_paddle.mp3" id="7_vtaks"]
+[ext_resource type="AudioStream" uid="uid://cfp8gcgsa1nwk" path="res://assets/audio/score.mp3" id="9_dinhu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4oyk0"]
 size = Vector2(800, 20)
@@ -91,3 +94,21 @@ offset_top = 384.0
 offset_right = 608.0
 offset_bottom = 447.0
 text = "Back to main menu"
+
+[node name="GameEnd" type="AudioStreamPlayer" parent="." unique_id=1391219020]
+process_mode = 2
+stream = ExtResource("6_0tnpc")
+volume_db = -3.0
+
+[node name="BouncePaddle" type="AudioStreamPlayer" parent="." unique_id=12763767]
+stream = ExtResource("7_vtaks")
+volume_db = -3.0
+
+[node name="BounceWall" type="AudioStreamPlayer" parent="." unique_id=956388991]
+stream = ExtResource("7_vtaks")
+volume_db = -3.0
+pitch_scale = 3.0
+
+[node name="Score" type="AudioStreamPlayer" parent="." unique_id=634313649]
+stream = ExtResource("9_dinhu")
+volume_db = -3.0
